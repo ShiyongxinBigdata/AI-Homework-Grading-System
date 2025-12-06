@@ -1,0 +1,85 @@
+# ==========================================
+# 核心配置
+# ==========================================
+server:
+  port: 8900
+  servlet:
+    context-path: /api  # 统一接口前缀
+
+spring:
+  application:
+    name: ai-homework-backend
+  
+  # 数据库配置 (MySQL 8.4)
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 注意: MySQL 8.0+ 默认时区必须配置 &serverTimezone=Asia/Shanghai
+    url: jdbc:mysql://localhost:3306/ai_homework_db?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456 # 已更新为明文密码
+    
+    # 连接池配置 (HikariCP)
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 30000
+      pool-name: AiHomeworkHikariCP
+      max-lifetime: 1800000
+      connection-timeout: 30000
+
+  # JSON 时间格式化
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  
+  # 文件上传配置 (支持10张图片批量上传)
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB      # 单个文件最大10MB
+      max-request-size: 100MB  # 单次请求最大100MB (10张*10MB)
+
+# ==========================================
+# 第三方库配置
+# ==========================================
+# MyBatis-Plus
+mybatis-plus:
+  mapper-locations: classpath*:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true # 开启驼峰命名自动转换
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 开发环境开启SQL日志
+
+# Sa-Token 鉴权
+sa-token:
+  token-name: satoken
+  timeout: 2592000 # token有效期30天
+  activity-timeout: -1
+  is-concurrent: true
+  is-share: true
+  token-style: uuid
+  is-log: false
+
+# Knife4j (Swagger)
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.ai.homework.controller
+
+# ==========================================
+# 自定义业务配置
+# ==========================================
+app:
+  upload:
+    path: D:/mycode/project/AI自动批改作业及试卷/uploads/ # 本地文件存储路径
+  ai:
+    deepseek:
+      api-key: sk-4ff4c9a3d9b74fcf94feb6ef914a62d8 # 已填入您的 Key
+      base-url: https://api.deepseek.com/v1
+

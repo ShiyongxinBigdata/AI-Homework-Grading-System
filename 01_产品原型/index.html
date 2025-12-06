@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧作业批改系统 - 产品原型</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- ========== 原型导航 ========== -->
+    <nav class="proto-nav">
+        <h1><i class="fas fa-graduation-cap"></i> 智慧作业批改系统 - 产品原型 v2.0</h1>
+        <div class="proto-tabs">
+            <button class="proto-tab active" data-target="student-mobile">学生端(移动)</button>
+            <button class="proto-tab" data-target="student-pc">学生端(PC)</button>
+            <button class="proto-tab" data-target="teacher-pc">教师端(PC)</button>
+        </div>
+    </nav>
+
+    <div class="proto-container">
+        
+        <!-- ================================================================
+             学生端 - 移动版 (6个界面)
+             注意：不显示"AI"相关字样，改用"智能批改"、"老师点评"等
+             ================================================================ -->
+        <div id="student-mobile" class="screen-group">
+            
+            <!-- SM1: 登录页 -->
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="phone-notch"></div>
+                    <div class="page-content">
+                        <div class="login-page">
+                            <div class="login-logo">
+                                <i class="fas fa-graduation-cap"></i>
+                                <h2>智慧作业</h2>
+                                <p>学习更高效 · 成长看得见</p>
+                            </div>
+                            <div class="login-card">
+                                <div class="form-group">
+                                    <div class="form-input-icon">
+                                        <i class="fas fa-user"></i>
+                                        <input type="text" class="form-input" placeholder="请输入学号">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="form-input-icon">
+                                        <i class="fas fa-lock"></i>
+                                        <input type="password" class="form-input" placeholder="请输入密码">
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary">登 录</button>
+                                <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--gray-500);">
+                                    遇到问题？联系班主任重置密码
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="phone-label">SM1 学生登录</p>
+            </div>
+
+            <!-- SM2: 作业列表 -->
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="phone-notch"></div>
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <i class="fas fa-signal"></i>
+                            <i class="fas fa-wifi"></i>
+                            <i class="fas fa-battery-full"></i>
+                        </div>
+                    </div>
+                    <div class="page-content" style="padding-bottom:100px;">
+                        <div class="nav-header">
+                            <span></span>
+                            <span class="nav-title">我的作业</span>
+                            <span class="nav-action"><i class="fas fa-bell"></i></span>
+                        </div>
+                        <div class="segment-control">
+                            <div class="segment-item active">待完成 <span style="color:var(--warning)">3</span></div>
+                            <div class="segment-item">已提交</div>
+                            <div class="segment-item">已批改</div>
+                        </div>
+                        
+                        <div class="assignment-card">
+                            <div class="assignment-header">
+                                <span class="assignment-title">Java面向对象编程练习</span>
+                                <span class="tag tag-pending">待提交</span>
+                            </div>
+                            <div class="assignment-meta">
+                                <span><i class="fas fa-book"></i>Java程序设计</span>
+                                <span><i class="fas fa-clock"></i>剩余2天</span>
+                            </div>
+                            <p class="assignment-desc">完成类的继承与多态相关练习题，共5道编程题...</p>
+                        </div>
+                        
+                        <div class="assignment-card">
+                            <div class="assignment-header">
+                                <span class="assignment-title">数据库SQL查询练习</span>
+                                <span class="tag tag-pending">待提交</span>
+                            </div>
+                            <div class="assignment-meta">
+                                <span><i class="fas fa-database"></i>数据库原理</span>
+                                <span><i class="fas fa-clock"></i>剩余5天</span>
+                            </div>
+                            <p class="assignment-desc">编写多表连接查询、子查询等复杂SQL语句...</p>
+                        </div>
+                        
+                        <div class="assignment-card">
+                            <div class="assignment-header">
+                                <span class="assignment-title">计算机网络协议分析</span>
+                                <span class="tag tag-graded">已批改</span>
+                            </div>
+                            <div class="assignment-meta">
+                                <span><i class="fas fa-network-wired"></i>计算机网络</span>
+                                <span><i class="fas fa-star" style="color:var(--warning)"></i>85分</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-bar">
+                        <div class="tab-item active"><i class="fas fa-home"></i><span>首页</span></div>
+                        <div class="tab-item"><i class="fas fa-book-open"></i><span>作业</span></div>
+                        <div class="tab-item"><i class="fas fa-chart-line"></i><span>成绩</span></div>
+                        <div class="tab-item"><i class="fas fa-user"></i><span>我的</span></div>
+                    </div>
+                </div>
+                <p class="phone-label">SM2 作业列表</p>
+            </div>
+
+            <!-- SM3: 作业详情与提交 -->
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="phone-notch"></div>
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <i class="fas fa-signal"></i>
+                            <i class="fas fa-wifi"></i>
+                            <i class="fas fa-battery-full"></i>
+                        </div>
+                    </div>
+                    <div class="page-content">
+                        <div class="nav-header">
+                            <span class="nav-back"><i class="fas fa-chevron-left"></i></span>
+                            <span class="nav-title">作业详情</span>
+                            <span></span>
+                        </div>
+                        <div class="form-card">
+                            <h3 style="font-size:18px;margin-bottom:12px;">Java面向对象编程练习</h3>
+                            <div style="display:flex;gap:8px;margin-bottom:16px;">
+                                <span class="tag tag-pending">待提交</span>
+                                <span style="color:var(--gray-500);font-size:13px;"><i class="fas fa-clock"></i> 截止: 12/10 23:59</span>
+                            </div>
+                            <p style="font-size:14px;color:var(--gray-600);line-height:1.8;">
+                                请完成以下编程练习：<br><br>
+                                1. 设计一个Animal父类，包含name属性和speak()方法<br>
+                                2. 创建Dog和Cat子类，重写speak()方法<br>
+                                3. 编写测试代码验证多态特性
+                            </p>
+                        </div>
+                        <div class="form-card">
+                            <div class="section-title"><i class="fas fa-edit"></i> 我的答案</div>
+                            <textarea class="form-textarea" placeholder="在此输入你的代码或答案..."></textarea>
+                        </div>
+                        <div class="upload-area">
+                            <div class="upload-icon"><i class="fas fa-camera"></i></div>
+                            <div class="upload-title">拍照/上传作业图片</div>
+                            <div class="upload-hint">支持JPG、PNG格式，最多10张</div>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn-outline">保存草稿</button>
+                            <button class="btn-solid">提交作业</button>
+                        </div>
+                    </div>
+                </div>
+                <p class="phone-label">SM3 作业详情与提交</p>
+            </div>
+
+            <!-- SM4: 提交成功等待 -->
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="phone-notch"></div>
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <i class="fas fa-signal"></i>
+                            <i class="fas fa-wifi"></i>
+                            <i class="fas fa-battery-full"></i>
+                        </div>
+                    </div>
+                    <div class="page-content">
+                        <div class="nav-header">
+                            <span class="nav-back"><i class="fas fa-chevron-left"></i></span>
+                            <span class="nav-title">作业详情</span>
+                            <span></span>
+                        </div>
+                        <div class="form-card" style="text-align:center;padding:40px 20px;">
+                            <div style="width:80px;height:80px;border-radius:50%;background:var(--gradient-4);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;">
+                                <i class="fas fa-check" style="font-size:36px;color:white;"></i>
+                            </div>
+                            <h3 style="font-size:20px;margin-bottom:8px;">提交成功</h3>
+                            <p style="color:var(--gray-500);font-size:14px;">老师正在批改中，请耐心等待...</p>
+                            <div style="margin-top:24px;padding:20px;background:var(--gray-50);border-radius:12px;text-align:left;">
+                                <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+                                    <span style="color:var(--gray-500);">提交时间</span>
+                                    <span style="font-weight:600;">2025-12-04 10:30</span>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;">
+                                    <span style="color:var(--gray-500);">批改状态</span>
+                                    <span style="color:var(--warning);font-weight:600;"><i class="fas fa-spinner fa-spin"></i> 批改中</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="padding:0 16px;">
+                            <button class="btn btn-primary" style="background:var(--gray-200);color:var(--gray-600);">
+                                <i class="fas fa-clock"></i> 预计1小时内出结果
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <p class="phone-label">SM4 提交成功等待</p>
+            </div>
+
+            <!-- SM5: 批改报告（不显示AI字样） -->
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="phone-notch"></div>
+                    <div class="status-bar" style="color:white;">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <i class="fas fa-signal"></i>
+                            <i class="fas fa-wifi"></i>
+                            <i class="fas fa-battery-full"></i>
+                        </div>
+                    </div>
+                    <div class="page-content">
+                        <div class="report-header">
+                            <div style="position:absolute;top:50px;left:20px;cursor:pointer;">
+                                <i class="fas fa-chevron-left"></i>
+                            </div>
+                            <div class="score-circle">85</div>
+                            <h3 style="font-size:18px;">Java面向对象编程练习</h3>
+                            <p style="opacity:0.8;font-size:14px;margin-top:8px;">批改完成 · 2025-12-04</p>
+                        </div>
+                        <div class="report-section">
+                            <div class="section-title"><i class="fas fa-comment-dots"></i> 老师点评</div>
+                            <p style="font-size:14px;color:var(--gray-600);line-height:1.8;">
+                                整体完成度不错！你正确理解了继承和多态的概念，代码结构清晰。但在方法重写时忘记加@Override注解，建议养成良好的编码习惯。继续加油！💪
+                            </p>
+                        </div>
+                        <div class="report-section">
+                            <div class="section-title"><i class="fas fa-search"></i> 问题分析</div>
+                            <div class="diagnosis-item">
+                                <div class="diagnosis-icon good"><i class="fas fa-check"></i></div>
+                                <div class="diagnosis-content">
+                                    <h4>概念理解准确</h4>
+                                    <p>继承、多态概念掌握良好</p>
+                                </div>
+                            </div>
+                            <div class="diagnosis-item">
+                                <div class="diagnosis-icon process"><i class="fas fa-exclamation"></i></div>
+                                <div class="diagnosis-content">
+                                    <h4>编码规范待改进</h4>
+                                    <p>缺少@Override注解，影响代码可读性</p>
+                                </div>
+                            </div>
+                            <div class="diagnosis-item">
+                                <div class="diagnosis-icon careless"><i class="fas fa-pen"></i></div>
+                                <div class="diagnosis-content">
+                                    <h4>细节疏漏</h4>
+                                    <p>Cat类的speak()方法拼写错误</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="report-section">
+                            <div class="section-title"><i class="fas fa-lightbulb"></i> 改进建议</div>
+                            <div style="background:var(--gray-50);border-radius:12px;padding:16px;">
+                                <p style="font-size:14px;color:var(--gray-700);line-height:1.8;">
+                                    1. 重写父类方法时，务必添加<code style="background:#e0e7ff;padding:2px 6px;border-radius:4px;color:var(--primary);">@Override</code>注解<br><br>
+                                    2. 建议复习"方法重写的规则"<br><br>
+                                    3. 可尝试使用抽象类来优化设计
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="phone-label">SM5 批改报告</p>
+            </div>
+
+            <!-- SM6: 个人中心 -->
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="phone-notch"></div>
+                    <div class="status-bar" style="color:white;">
+                        <span>9:41</span>
+                        <div class="status-icons">
+                            <i class="fas fa-signal"></i>
+                            <i class="fas fa-wifi"></i>
+                            <i class="fas fa-battery-full"></i>
+                        </div>
+                    </div>
+                    <div class="page-content" style="padding-bottom:100px;">
+                        <div class="profile-header">
+                            <div class="profile-avatar"><i class="fas fa-user"></i></div>
+                            <div class="profile-name">李同学</div>
+                            <div class="profile-role">机械2301班 · 学号 2023010001</div>
+                        </div>
+                        <div class="profile-menu">
+                            <div class="profile-menu-item">
+                                <i class="fas fa-chart-pie"></i>
+                                <span>学习统计</span>
+                                <i class="fas fa-chevron-right arrow"></i>
+                            </div>
+                            <div class="profile-menu-item">
+                                <i class="fas fa-history"></i>
+                                <span>历史作业</span>
+                                <i class="fas fa-chevron-right arrow"></i>
+                            </div>
+                            <div class="profile-menu-item">
+                                <i class="fas fa-trophy"></i>
+                                <span>我的成就</span>
+                                <i class="fas fa-chevron-right arrow"></i>
+                            </div>
+                            <div class="profile-menu-item">
+                                <i class="fas fa-cog"></i>
+                                <span>账号设置</span>
+                                <i class="fas fa-chevron-right arrow"></i>
+                            </div>
+                            <div class="profile-menu-item">
+                                <i class="fas fa-sign-out-alt" style="background:#fee2e2;color:var(--danger);"></i>
+                                <span style="color:var(--danger);">退出登录</span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-bar">
+                        <div class="tab-item"><i class="fas fa-home"></i><span>首页</span></div>
+                        <div class="tab-item"><i class="fas fa-book-open"></i><span>作业</span></div>
+                        <div class="tab-item"><i class="fas fa-chart-line"></i><span>成绩</span></div>
+                        <div class="tab-item active"><i class="fas fa-user"></i><span>我的</span></div>
+                    </div>
+                </div>
+                <p class="phone-label">SM6 个人中心</p>
+            </div>
+        </div>
+
+        <!-- ================================================================
+             学生端 - PC版 (4个界面)
+             ================================================================ -->
+        <div id="student-pc" class="screen-group hidden">
+            
+            <!-- SP1: PC登录 -->
+            <div>
+                <div class="pc-frame">
+                    <div class="pc-toolbar">
+                        <span class="pc-dot red"></span>
+                        <span class="pc-dot yellow"></span>
+                        <span class="pc-dot green"></span>
+                    </div>
+                    <div class="pc-screen">
+                        <div class="login-page-pc">
+                            <div class="login-left">
+                                <i class="fas fa-graduation-cap"></i>
+                                <h1>智慧作业</h1>
+                                <p>学习更高效 · 成长看得见</p>
+                            </div>
+                            <div class="login-right">
+                                <h2>学生登录</h2>
+                                <p class="subtitle">请输入您的学号和密码</p>
+                                <div class="form-group">
+                                    <label class="form-label">学号</label>
+                                    <input type="text" class="form-input" placeholder="请输入学号">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">密码</label>
+                                    <input type="password" class="form-input" placeholder="请输入密码">
+                                </div>
+                                <button class="btn btn-primary" style="margin-top:16px;">登 录</button>
+                                <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--gray-500);">
+                                    遇到问题？联系班主任重置密码
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="phone-label">SP1 学生端PC登录</p>
+            </div>
+
+            <!-- SP2: PC作业列表 -->
+            <div>
+                <div class="pc-frame">
+                    <div class="pc-toolbar">
+                        <span class="pc-dot red"></span>
+                        <span class="pc-dot yellow"></span>
+                        <span class="pc-dot green"></span>
+                    </div>
+                    <div class="pc-screen" style="background:var(--gray-100);">
+                        <div class="pc-student-nav">
+                            <div class="logo">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>智慧作业</span>
+                            </div>
+                            <div class="user-info">
+                                <span style="color:var(--gray-600);">李同学</span>
+                                <div style="width:36px;height:36px;border-radius:50%;background:var(--gradient-2);display:flex;align-items:center;justify-content:center;color:white;">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pc-student-layout" style="padding-top:24px;">
+                            <div>
+                                <div class="pc-card" style="margin-bottom:16px;">
+                                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                                        <h3 style="font-size:20px;font-weight:700;">我的作业</h3>
+                                        <div class="segment-control" style="margin:0;width:auto;">
+                                            <div class="segment-item active" style="padding:8px 16px;">待完成</div>
+                                            <div class="segment-item" style="padding:8px 16px;">已提交</div>
+                                            <div class="segment-item" style="padding:8px 16px;">已批改</div>
+                                        </div>
+                                    </div>
+                                    <div class="assignment-card" style="margin:0 0 12px 0;box-shadow:var(--shadow-sm);">
+                                        <div class="assignment-header">
+                                            <span class="assignment-title">Java面向对象编程练习</span>
+                                            <span class="tag tag-pending">待提交</span>
+                                        </div>
+                                        <div class="assignment-meta">
+                                            <span><i class="fas fa-book"></i>Java程序设计</span>
+                                            <span><i class="fas fa-clock"></i>截止: 12/10 23:59</span>
+                                        </div>
+                                    </div>
+                                    <div class="assignment-card" style="margin:0 0 12px 0;box-shadow:var(--shadow-sm);">
+                                        <div class="assignment-header">
+                                            <span class="assignment-title">数据库SQL查询练习</span>
+                                            <span class="tag tag-pending">待提交</span>
+                                        </div>
+                                        <div class="assignment-meta">
+                                            <span><i class="fas fa-database"></i>数据库原理</span>
+                                            <span><i class="fas fa-clock"></i>截止: 12/15 23:59</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="pc-card">
+                                    <div class="pc-card-title"><i class="fas fa-chart-pie"></i> 学习统计</div>
+                                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                                        <div style="text-align:center;padding:20px;background:var(--gray-50);border-radius:12px;">
+                                            <div style="font-size:32px;font-weight:700;color:var(--primary);">12</div>
+                                            <div style="font-size:13px;color:var(--gray-500);margin-top:4px;">已完成作业</div>
+                                        </div>
+                                        <div style="text-align:center;padding:20px;background:var(--gray-50);border-radius:12px;">
+                                            <div style="font-size:32px;font-weight:700;color:var(--success);">85.5</div>
+                                            <div style="font-size:13px;color:var(--gray-500);margin-top:4px;">平均分数</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="phone-label">SP2 学生端PC作业列表</p>
+            </div>
+
+            <!-- SP3: PC作业提交（支持拖拽和粘贴） -->
+            <div>
+                <div class="pc-frame">
+                    <div class="pc-toolbar">
+                        <span class="pc-dot red"></span>
+                        <span class="pc-dot yellow"></span>
+                        <span class="pc-dot green"></span>
+                    </div>
+                    <div class="pc-screen" style="background:var(--gray-100);">
+                        <div class="pc-student-nav">
+                            <div class="logo">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>智慧作业</span>
+                            </div>
+                            <div class="user-info">
+                                <span style="color:var(--gray-600);">李同学</span>
+                                <div style="width:36px;height:36px;border-radius:50%;background:var(--gradient-2);display:flex;align-items:center;justify-content:center;color:white;">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pc-student-layout">
+                            <div class="pc-card">
+                                <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+                                    <span class="nav-back"><i class="fas fa-chevron-left"></i></span>
+                                    <h3 style="font-size:20px;font-weight:700;">Java面向对象编程练习</h3>
+                                    <span class="tag tag-pending">待提交</span>
+                                </div>
+                                <div style="padding:20px;background:var(--gray-50);border-radius:12px;margin-bottom:20px;">
+                                    <h4 style="margin-bottom:12px;color:var(--gray-700);">题目要求</h4>
+                                    <p style="font-size:14px;color:var(--gray-600);line-height:1.8;">
+                                        1. 设计一个Animal父类，包含name属性和speak()方法<br>
+                                        2. 创建Dog和Cat子类，重写speak()方法<br>
+                                        3. 编写测试代码验证多态特性
+                                    </p>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;color:var(--gray-500);font-size:13px;">
+                                    <span><i class="fas fa-book"></i> Java程序设计</span>
+                                    <span><i class="fas fa-clock"></i> 截止: 2025-12-10 23:59</span>
+                                </div>
+                            </div>
+                            <div class="pc-card">
+                                <div class="pc-card-title"><i class="fas fa-edit"></i> 提交作业</div>
+                                <div class="form-group">
+                                    <label class="form-label">代码/答案</label>
+                                    <textarea class="form-textarea" style="min-height:150px;" placeholder="在此输入你的代码或答案..."></textarea>
+                                </div>
+                                <div class="upload-area" style="margin:0;padding:40px;">
+                                    <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                                    <div class="upload-title">拖拽文件到此处上传</div>
+                                    <div class="upload-hint">支持 Ctrl+V 粘贴截图 · JPG/PNG · 最多10张</div>
+                                </div>
+                                <div style="display:flex;gap:12px;margin-top:20px;">
+                                    <button class="btn-outline" style="flex:1;">保存草稿</button>
+                                    <button class="btn-solid" style="flex:1;">提交作业</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="phone-label">SP3 学生端PC作业提交（拖拽+粘贴）</p>
+            </div>
+
+            <!-- SP4: PC批改报告 -->
+            <div>
+                <div class="pc-frame">
+                    <div class="pc-toolbar">
+                        <span class="pc-dot red"></span>
+                        <span class="pc-dot yellow"></span>
+                        <span class="pc-dot green"></span>
+                    </div>
+                    <div class="pc-screen" style="background:var(--gray-100);">
+                        <div class="pc-student-nav">
+                            <div class="logo">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>智慧作业</span>
+                            </div>
+                            <div class="user-info">
+                                <span style="color:var(--gray-600);">李同学</span>
+                                <div style="width:36px;height:36px;border-radius:50%;background:var(--gradient-2);display:flex;align-items:center;justify-content:center;color:white;">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pc-student-layout">
+                            <div class="pc-card">
+                                <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+                                    <span class="nav-back"><i class="fas fa-chevron-left"></i></span>
+                                    <h3 style="font-size:20px;font-weight:700;">Java面向对象编程练习</h3>
+                                    <span class="tag tag-graded">已批改</span>
+                                </div>
+                                <div style="text-align:center;padding:40px;background:var(--gradient-2);border-radius:16px;color:white;margin-bottom:20px;">
+                                    <div style="font-size:64px;font-weight:700;">85</div>
+                                    <div style="font-size:16px;opacity:0.9;margin-top:8px;">本次得分</div>
+                                </div>
+                                <div style="padding:20px;background:var(--gray-50);border-radius:12px;">
+                                    <h4 style="margin-bottom:12px;color:var(--gray-700);"><i class="fas fa-comment-dots" style="color:var(--primary);margin-right:8px;"></i>老师点评</h4>
+                                    <p style="font-size:14px;color:var(--gray-600);line-height:1.8;">
+                                        整体完成度不错！你正确理解了继承和多态的概念，代码结构清晰。但在方法重写时忘记加@Override注解，建议养成良好的编码习惯。继续加油！💪
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="pc-card">
+                                <div class="pc-card-title"><i class="fas fa-search"></i> 问题分析</div>
+                                <div class="diagnosis-item">
+                                    <div class="diagnosis-icon good"><i class="fas fa-check"></i></div>
+                                    <div class="diagnosis-content">
+                                        <h4>概念理解准确</h4>
+                                        <p>继承、多态概念掌握良好</p>
+                                    </div>
+                                </div>
+                                <div class="diagnosis-item">
+                                    <div class="diagnosis-icon process"><i class="fas fa-exclamation"></i></div>
+                                    <div class="diagnosis-content">
+                                        <h4>编码规范待改进</h4>
+                                        <p>缺少@Override注解，影响代码可读性</p>
+                                    </div>
+                                </div>
+                                <div class="diagnosis-item">
+                                    <div class="diagnosis-icon careless"><i class="fas fa-pen"></i></div>
+                                    <div class="diagnosis-content">
+                                        <h4>细节疏漏</h4>
+                                        <p>Cat类的speak()方法拼写错误</p>
+                                    </div>
+                                </div>
+                                <div style="margin-top:20px;padding:16px;background:#f0fdf4;border-radius:12px;border:1px solid #bbf7d0;">
+                                    <h4 style="color:#15803d;margin-bottom:8px;"><i class="fas fa-lightbulb" style="margin-right:8px;"></i>改进建议</h4>
+                                    <p style="font-size:14px;color:var(--gray-600);line-height:1.8;">
+                                        1. 重写方法时添加@Override注解<br>
+                                        2. 建议复习"方法重写的规则"<br>
+                                        3. 可尝试使用抽象类优化设计
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="phone-label">SP4 学生端PC批改报告</p>
+            </div>
+        </div>
+
+        <!-- ================================================================
+             教师端 - PC版 (5个界面)
+             ================================================================ -->
+        <div id="teacher-pc" class="screen-group hidden">
+            
+            <!-- TP1: 仪表盘 -->
+            <div>
+                <div class="pc-frame">
+                    <div class="pc-toolbar">
+                        <span class="pc-dot red"></span>
+                        <span class="pc-dot yellow"></span>
+                        <span class="pc-dot green"></span>
+                    </div>
+                    <div class="pc-screen">
+                        <div class="pc-layout">
+                            <aside class="pc-sidebar">
+                                <div class="pc-logo">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>智慧作业</span>
+                                </div>
+                                <div class="pc-menu-item active"><i class="fas fa-tachometer-alt"></i> 仪表盘</div>
+                                <div class="pc-menu-item"><i class="fas fa-tasks"></i> 作业管理</div>
+                                <div class="pc-menu-item"><i class="fas fa-users"></i> 学生管理</div>
+                                <div class="pc-menu-item"><i class="fas fa-chart-pie"></i> 学情分析</div>
+                                <div class="pc-menu-item"><i class="fas fa-cog"></i> 系统设置</div>
+                            </aside>
+                            <main class="pc-main">
+                                <div class="pc-header">
+                                    <h1 class="pc-title">仪表盘</h1>
+                                    <div style="display:flex;align-items:center;gap:16px;">
+                                        <span style="color:var(--gray-500);">张老师，下午好 👋</span>
+                                        <div style="width:40px;height:40px;border-radius:50%;background:var(--gradient-2);display:flex;align-items:center;justify-content:center;color:white;">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="pc-stats">
+                                    <div class="pc-stat-card primary">
+                                        <div class="icon"><i class="fas fa-file-alt"></i></div>
+                                        <div class="stat-value">28</div>
+                                        <div class="stat-label">待批改作业</div>
+                                    </div>
+                                    <div class="pc-stat-card">
+                                        <div class="icon"><i class="fas fa-check-circle"></i></div>
+                                        <div class="stat-value" style="color:var(--success);">156</div>
+                                        <div class="stat-label">已批改总数</div>
+                                    </div>
+                                    <div class="pc-stat-card">
+                                        <div class="icon"><i class="fas fa-star"></i></div>
+                                        <div class="stat-value" style="color:var(--warning);">78.5</div>
+                                        <div class="stat-label">班级平均分</div>
+                                    </div>
+                                    <div class="pc-stat-card">
+                                        <div class="icon"><i class="fas fa-users"></i></div>
+                                        <div class="stat-value" style="color:var(--primary);">30</div>
+                                        <div class="stat-label">班级学生数</div>
+                                    </div>
+                                </div>
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+                                    <div class="error-map">
+                                        <h3 style="margin-bottom:20px;font-size:16px;"><i class="fas fa-map-marker-alt" style="color:var(--danger);margin-right:8px;"></i>班级高频错误分析</h3>
+                                        <div class="error-bar">
+                                            <span class="error-label">继承概念混淆</span>
+                                            <div class="error-progress">
+                                                <div class="error-progress-fill fill-red" style="width:65%;">65% (20人)</div>
+                                            </div>
+                                        </div>
+                                        <div class="error-bar">
+                                            <span class="error-label">SQL语法错误</span>
+                                            <div class="error-progress">
+                                                <div class="error-progress-fill fill-yellow" style="width:45%;">45% (14人)</div>
+                                            </div>
+                                        </div>
+                                        <div class="error-bar">
+                                            <span class="error-label">循环边界问题</span>
+                                            <div class="error-progress">
+                                                <div class="error-progress-fill fill-blue" style="width:30%;">30% (9人)</div>
+                                            </div>
+                                        </div>
+                                        <div class="error-bar" style="margin-bottom:0;">
+                                            <span class="error-label">变量命名不规范</span>
+                                            <div class="error-progress">
+                                                <div class="error-progress-fill fill-blue" style="width:20%;">20% (6人)</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="pc-table">
+                                        <div class="pc-table-header">
+                                            <h3 style="font-size:16px;"><i class="fas fa-clock" style="color:var(--warning);margin-right:8px;"></i>最近提交</h3>
+                                            <a href="#" style="color:var(--primary);font-size:13px;text-decoration:none;">查看全部</a>
+                                        </div>
+                                        <table>
+                                            <tbody>
+                                                <tr><td><b>李同学</b></td><td>Java练习</td><td style="color:var(--success);">95分</td><td style="color:var(--gray-400);">10:30</td></tr>
+                                                <tr><td><b>王同学</b></td><td>Java练习</td><td style="color:var(--success);">88分</td><td style="color:var(--gray-400);">11:20</td></tr>
+                                                <tr><td><b>张同学</b></td><td>SQL练习</td><td style="color:var(--warning);">72分</td><td style="color:var(--gray-400);">14:15</td></tr>
+                                                <tr><td><b>刘同学</b></td><td>SQL练习</td><td style="color:var(--danger);">58分</td><td style="color:var(--gray-400);">15:00</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </main>
+                        </div>
+                    </div>
+                </div>
+                <p class="phone-label">TP1 教师仪表盘（含错误地图）</p>
+            </div>
+
+            <!-- TP2: 作业管理 -->
+            <div>
+                <div class="pc-frame">
+                    <div class="pc-toolbar">
+                        <span class="pc-dot red"></span>
+                        <span class="pc-dot yellow"></span>
+                        <span class="pc-dot green"></span>
+                    </div>
+                    <div class="pc-screen">
+                        <div class="pc-layout">
+                            <aside class="pc-sidebar">
+                                <div class="pc-logo">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>智慧作业</span>
+                                </div>
+                                <div class="pc-menu-item"><i class="fas fa-tachometer-alt"></i> 仪表盘</div>
+                                <div class="pc-menu-item active"><i class="fas fa-tasks"></i> 作业管理</div>
+                                <div class="pc-menu-item"><i class="fas fa-users"></i> 学生管理</div>
+                                <div class="pc-menu-item"><i class="fas fa-chart-pie"></i> 学情分析</div>
+                                <div class="pc-menu-item"><i class="fas fa-cog"></i> 系统设置</div>
+                            </aside>
+                            <main class="pc-main">
+                                <div class="pc-header">
+                                    <h1 class="pc-title">作业管理</h1>
+                                    <button style="padding:12px 24px;background:var(--gradient-2);color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;">
+                                        <i class="fas fa-plus"></i> 发布新作业
+                                    </button>
+                                </div>
+                                <div class="pc-table">
+                                    <div class="pc-table-header">
+                                        <div style="display:flex;gap:8px;">
+                                            <button style="padding:8px 16px;background:var(--primary);color:white;border:none;border-radius:6px;font-size:13px;">全部</button>
+                                            <button style="padding:8px 16px;background:var(--gray-100);color:var(--gray-600);border:none;border-radius:6px;font-size:13px;">进行中</button>
+                                            <button style="padding:8px 16px;background:var(--gray-100);color:var(--gray-600);border:none;border-radius:6px;font-size:13px;">已结束</button>
+                                            <button style="padding:8px 16px;background:var(--gray-100);color:var(--gray-600);border:none;border-radius:6px;font-size:13px;">草稿</button>
+                                        </div>
+                                        <input type="text" placeholder="搜索作业..." style="padding:8px 16px;border:1px solid var(--gray-200);border-radius:6px;width:200px;">
+                                    </div>
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>作业标题</th>
+                                                <th>提交情况</th>
+                                                <th>平均分</th>
+                                                <th>截止时间</th>
+                                                <th>状态</th>
+                                                <th>操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><b>Java面向对象编程练习</b></td>
+                                                <td>18/30</td>
+                                                <td>82.5</td>
+                                                <td>2025-12-10</td>
+                                                <td><span class="tag tag-submitted">进行中</span></td>
+                                                <td>
+                                                    <button class="pc-btn"><i class="fas fa-eye"></i></button>
+                                                    <button class="pc-btn"><i class="fas fa-edit"></i></button>
+                                                    <button class="pc-btn primary"><i class="fas fa-robot"></i> 智能批改</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><b>数据库SQL查询练习</b></td>
+                                                <td>10/30</td>
+                                                <td>-</td>
+                                                <td>2025-12-15</td>
+                                                <td><span class="tag tag-submitted">进行中</span></td>
+                                                <td>
+                                                    <button class="pc-btn"><i class="fas fa-eye"></i></button>
+                                                    <button class="pc-btn"><i class="fas fa-edit"></i></button>
+                                                    <button class="pc-btn primary"><i class="fas fa-robot"></i> 智能批改</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><b>计算机网络协议分析</b></td>
+                                                <td>28/30</td>
+                                                <td>76.8</td>
+                                                <td>2025-12-01</td>
+                                                <td><span class="tag tag-graded">已结束</span></td>
+                                                <td>
+                                                    <button class="pc-btn"><i class="fas fa-eye"></i></button>
+                                                    <button class="pc-btn"><i class="fas fa-chart-bar"></i></button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </main>
+                        </div>
+                    </div>
+                </div>
+                <p class="phone-label">TP2 作业管理列表</p>
+            </div>
+
+            <!-- TP3: 发布作业 -->
+            <div>
+                <div class="pc-frame">
+                    <div class="pc-toolbar">
+                        <span class="pc-dot red"></span>
+                        <span class="pc-dot yellow"></span>
+                        <span class="pc-dot green"></span>
+                    </div>
+                    <div class="pc-screen">
+                        <div class="pc-layout">
+                            <aside class="pc-sidebar">
+                                <div class="pc-logo">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>智慧作业</span>
+                                </div>
+                                <div class="pc-menu-item"><i class="fas fa-tachometer-alt"></i> 仪表盘</div>
+                                <div class="pc-menu-item active"><i class="fas fa-tasks"></i> 作业管理</div>
+                                <div class="pc-menu-item"><i class="fas fa-users"></i> 学生管理</div>
+                                <div class="pc-menu-item"><i class="fas fa-chart-pie"></i> 学情分析</div>
+                                <div class="pc-menu-item"><i class="fas fa-cog"></i> 系统设置</div>
+                            </aside>
+                            <main class="pc-main">
+                                <div class="pc-header">
+                                    <h1 class="pc-title"><i class="fas fa-chevron-left" style="margin-right:16px;cursor:pointer;color:var(--gray-400);"></i>发布新作业</h1>
+                                    <div style="display:flex;gap:12px;">
+                                        <button style="padding:12px 24px;background:var(--gray-200);color:var(--gray-600);border:none;border-radius:8px;font-weight:600;cursor:pointer;">
+                                            保存草稿
+                                        </button>
+                                        <button style="padding:12px 24px;background:var(--gradient-2);color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;">
+                                            <i class="fas fa-paper-plane"></i> 发布作业
+                                        </button>
+                                    </div>
+                                </div>
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+                                    <div class="pc-card">
+                                        <h3 style="margin-bottom:20px;font-size:16px;font-weight:600;">基本信息</h3>
+                                        <div class="form-group">
+                                            <label class="form-label">作业标题 *</label>
+                                            <input type="text" class="form-input" placeholder="请输入作业标题">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">题目描述 *</label>
+                                            <textarea class="form-textarea" style="min-height:150px;" placeholder="请输入题目内容和要求..."></textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">截止时间</label>
+                                            <input type="datetime-local" class="form-input" value="2025-12-10T23:59">
+                                        </div>
+                                    </div>
+                                    <div class="pc-card">
+                                        <h3 style="margin-bottom:20px;font-size:16px;font-weight:600;">批改配置</h3>
+                                        <div class="form-group">
+                                            <label class="form-label">参考答案 * <span style="color:var(--gray-400);font-weight:400;">(智能批改依据)</span></label>
+                                            <textarea class="form-textarea" style="min-height:120px;" placeholder="请输入标准答案，系统将基于此进行智能批改..."></textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">评分维度</label>
+                                            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                                <span style="padding:8px 16px;background:var(--primary);color:white;border-radius:20px;font-size:13px;">逻辑性 40%</span>
+                                                <span style="padding:8px 16px;background:var(--primary);color:white;border-radius:20px;font-size:13px;">准确性 40%</span>
+                                                <span style="padding:8px 16px;background:var(--primary);color:white;border-radius:20px;font-size:13px;">规范性 20%</span>
+                                                <span style="padding:8px 16px;background:var(--gray-100);color:var(--gray-600);border-radius:20px;font-size:13px;cursor:pointer;">+ 添加维度</span>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">批改偏好</label>
+                                            <div style="display:flex;gap:12px;">
+                                                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                                                    <input type="checkbox" checked> 分析概念理解
+                                                </label>
+                                                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                                                    <input type="checkbox" checked> 检查代码规范
+                                                </label>
+                                                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                                                    <input type="checkbox"> 严格评分模式
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </main>
+                        </div>
+                    </div>
+                </div>
+                <p class="phone-label">TP3 发布/编辑作业</p>
+            </div>
+
+            <!-- TP4: 提交统计 -->
+            <div>
+                <div class="pc-frame">
+                    <div class="pc-toolbar">
+                        <span class="pc-dot red"></span>
+                        <span class="pc-dot yellow"></span>
+                        <span class="pc-dot green"></span>
+                    </div>
+                    <div class="pc-screen">
+                        <div class="pc-layout">
+                            <aside class="pc-sidebar">
+                                <div class="pc-logo">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>智慧作业</span>
+                                </div>
+                                <div class="pc-menu-item"><i class="fas fa-tachometer-alt"></i> 仪表盘</div>
+                                <div class="pc-menu-item active"><i class="fas fa-tasks"></i> 作业管理</div>
+                                <div class="pc-menu-item"><i class="fas fa-users"></i> 学生管理</div>
+                                <div class="pc-menu-item"><i class="fas fa-chart-pie"></i> 学情分析</div>
+                                <div class="pc-menu-item"><i class="fas fa-cog"></i> 系统设置</div>
+                            </aside>
+                            <main class="pc-main">
+                                <div class="pc-header">
+                                    <h1 class="pc-title"><i class="fas fa-chevron-left" style="margin-right:16px;cursor:pointer;color:var(--gray-400);"></i>Java面向对象编程练习</h1>
+                                    <button style="padding:12px 24px;background:var(--gradient-2);color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;">
+                                        <i class="fas fa-robot"></i> 一键智能批改全部
+                                    </button>
+                                </div>
+                                <div class="pc-stats">
+                                    <div class="pc-stat-card">
+                                        <div class="icon"><i class="fas fa-user-check"></i></div>
+                                        <div class="stat-value" style="color:var(--success);">18</div>
+                                        <div class="stat-label">已提交</div>
+                                    </div>
+                                    <div class="pc-stat-card">
+                                        <div class="icon"><i class="fas fa-user-clock"></i></div>
+                                        <div class="stat-value" style="color:var(--warning);">12</div>
+                                        <div class="stat-label">未提交</div>
+                                    </div>
+                                    <div class="pc-stat-card">
+                                        <div class="icon"><i class="fas fa-star"></i></div>
+                                        <div class="stat-value" style="color:var(--primary);">82.5</div>
+                                        <div class="stat-label">平均分</div>
+                                    </div>
+                                    <div class="pc-stat-card">
+                                        <div class="icon"><i class="fas fa-trophy"></i></div>
+                                        <div class="stat-value" style="color:var(--success);">95</div>
+                                        <div class="stat-label">最高分</div>
+                                    </div>
+                                </div>
+                                <div class="pc-table">
+                                    <div class="pc-table-header">
+                                        <h3 style="font-size:16px;">学生提交列表</h3>
+                                        <div style="display:flex;gap:8px;">
+                                            <button style="padding:8px 16px;background:var(--primary);color:white;border:none;border-radius:6px;font-size:13px;">全部</button>
+                                            <button style="padding:8px 16px;background:var(--gray-100);color:var(--gray-600);border:none;border-radius:6px;font-size:13px;">已批改</button>
+                                            <button style="padding:8px 16px;background:var(--gray-100);color:var(--gray-600);border:none;border-radius:6px;font-size:13px;">待批改</button>
+                                            <button style="padding:8px 16px;background:var(--gray-100);color:var(--gray-600);border:none;border-radius:6px;font-size:13px;">未提交</button>
+                                        </div>
+                                    </div>
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>学生</th>
+                                                <th>班级</th>
+                                                <th>提交时间</th>
+                                                <th>得分</th>
+                                                <th>状态</th>
+                                                <th>操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><div style="display:flex;align-items:center;gap:8px;"><div class="student-avatar" style="width:32px;height:32px;font-size:12px;">李</div><b>李同学</b></div></td>
+                                                <td>机械2301</td>
+                                                <td>12-04 10:30</td>
+                                                <td style="font-weight:700;color:var(--success);">95</td>
+                                                <td><span class="tag tag-graded">已批改</span></td>
+                                                <td>
+                                                    <button class="pc-btn"><i class="fas fa-eye"></i> 查看</button>
+                                                    <button class="pc-btn"><i class="fas fa-edit"></i> 修正</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><div style="display:flex;align-items:center;gap:8px;"><div class="student-avatar" style="width:32px;height:32px;font-size:12px;">王</div><b>王同学</b></div></td>
+                                                <td>机械2301</td>
+                                                <td>12-04 11:20</td>
+                                                <td style="font-weight:700;color:var(--success);">88</td>
+                                                <td><span class="tag tag-graded">已批改</span></td>
+                                                <td>
+                                                    <button class="pc-btn"><i class="fas fa-eye"></i> 查看</button>
+                                                    <button class="pc-btn"><i class="fas fa-edit"></i> 修正</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><div style="display:flex;align-items:center;gap:8px;"><div class="student-avatar" style="width:32px;height:32px;font-size:12px;">张</div><b>张同学</b></div></td>
+                                                <td>机械2301</td>
+                                                <td>12-04 14:15</td>
+                                                <td>-</td>
+                                                <td><span class="tag tag-pending">待批改</span></td>
+                                                <td>
+                                                    <button class="pc-btn"><i class="fas fa-eye"></i> 查看</button>
+                                                    <button class="pc-btn primary"><i class="fas fa-robot"></i> 批改</button>
+                                                </td>
+                                            </tr>
+                                            <tr style="background:#fef3c7;">
+                                                <td><div style="display:flex;align-items:center;gap:8px;"><div class="student-avatar" style="width:32px;height:32px;font-size:12px;background:var(--gray-300);">刘</div><b style="color:var(--gray-500);">刘同学</b></div></td>
+                                                <td>机械2301</td>
+                                                <td>-</td>
+                                                <td>-</td>
+                                                <td><span class="tag tag-expired">未提交</span></td>
+                                                <td>
+                                                    <button class="pc-btn"><i class="fas fa-bell"></i> 提醒</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </main>
+                        </div>
+                    </div>
+                </div>
+                <p class="phone-label">TP4 提交统计与批改</p>
+            </div>
+
+            <!-- TP5: 人工修正 -->
+            <div>
+                <div class="pc-frame">
+                    <div class="pc-toolbar">
+                        <span class="pc-dot red"></span>
+                        <span class="pc-dot yellow"></span>
+                        <span class="pc-dot green"></span>
+                    </div>
+                    <div class="pc-screen">
+                        <div class="pc-layout">
+                            <aside class="pc-sidebar">
+                                <div class="pc-logo">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>智慧作业</span>
+                                </div>
+                                <div class="pc-menu-item"><i class="fas fa-tachometer-alt"></i> 仪表盘</div>
+                                <div class="pc-menu-item active"><i class="fas fa-tasks"></i> 作业管理</div>
+                                <div class="pc-menu-item"><i class="fas fa-users"></i> 学生管理</div>
+                                <div class="pc-menu-item"><i class="fas fa-chart-pie"></i> 学情分析</div>
+                                <div class="pc-menu-item"><i class="fas fa-cog"></i> 系统设置</div>
+                            </aside>
+                            <main class="pc-main">
+                                <div class="pc-header">
+                                    <div style="display:flex;align-items:center;gap:16px;">
+                                        <i class="fas fa-chevron-left" style="cursor:pointer;color:var(--gray-400);"></i>
+                                        <div class="student-avatar">李</div>
+                                        <div>
+                                            <h1 class="pc-title" style="margin:0;">李同学的作业</h1>
+                                            <p style="color:var(--gray-500);font-size:13px;">机械2301班 · 提交于 2025-12-04 10:30</p>
+                                        </div>
+                                    </div>
+                                    <button style="padding:12px 24px;background:var(--gradient-2);color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;">
+                                        <i class="fas fa-save"></i> 保存修改
+                                    </button>
+                                </div>
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+                                    <div class="pc-card">
+                                        <h3 style="margin-bottom:20px;font-size:16px;font-weight:600;"><i class="fas fa-file-alt" style="color:var(--primary);margin-right:8px;"></i>学生提交内容</h3>
+                                        <div style="background:var(--gray-900);color:#e2e8f0;padding:20px;border-radius:12px;font-family:monospace;font-size:13px;line-height:1.8;max-height:300px;overflow:auto;">
+                                            <pre style="margin:0;">public class Animal {
+    protected String name;
+    
+    public Animal(String name) {
+        this.name = name;
+    }
+    
+    public void speak() {
+        System.out.println("Animal speaks");
+    }
+}
+
+public class Dog extends Animal {
+    public Dog(String name) {
+        super(name);
+    }
+    
+    public void speak() {  // 缺少 @Override
+        System.out.println(name + " barks");
+    }
+}</pre>
+                                        </div>
+                                        <div style="margin-top:16px;">
+                                            <h4 style="font-size:14px;color:var(--gray-600);margin-bottom:8px;">上传图片</h4>
+                                            <div style="display:flex;gap:8px;">
+                                                <div style="width:80px;height:80px;background:var(--gray-200);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--gray-400);"><i class="fas fa-image"></i></div>
+                                                <div style="width:80px;height:80px;background:var(--gray-200);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--gray-400);"><i class="fas fa-image"></i></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="pc-card">
+                                        <h3 style="margin-bottom:20px;font-size:16px;font-weight:600;"><i class="fas fa-edit" style="color:var(--primary);margin-right:8px;"></i>批改结果（可修正）</h3>
+                                        <div class="form-group">
+                                            <label class="form-label">最终得分</label>
+                                            <div style="display:flex;align-items:center;gap:16px;">
+                                                <input type="number" class="form-input" value="85" style="width:120px;font-size:24px;font-weight:700;text-align:center;">
+                                                <span style="color:var(--gray-500);">/ 100分</span>
+                                                <span style="padding:4px 12px;background:#dbeafe;color:#2563eb;border-radius:20px;font-size:12px;">系统建议: 85分</span>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">老师评语</label>
+                                            <textarea class="form-textarea" style="min-height:120px;">整体完成度不错！你正确理解了继承和多态的概念，代码结构清晰。但在方法重写时忘记加@Override注解，建议养成良好的编码习惯。继续加油！💪</textarea>
+                                        </div>
+                                        <div style="padding:16px;background:var(--gray-50);border-radius:12px;">
+                                            <h4 style="font-size:14px;color:var(--gray-700);margin-bottom:12px;"><i class="fas fa-robot" style="color:var(--primary);margin-right:8px;"></i>系统诊断结果</h4>
+                                            <div class="diagnosis-item" style="padding:8px 0;">
+                                                <div class="diagnosis-icon good" style="width:28px;height:28px;font-size:12px;"><i class="fas fa-check"></i></div>
+                                                <div class="diagnosis-content">
+                                                    <h4 style="font-size:13px;">概念理解准确</h4>
+                                                </div>
+                                            </div>
+                                            <div class="diagnosis-item" style="padding:8px 0;border:none;">
+                                                <div class="diagnosis-icon process" style="width:28px;height:28px;font-size:12px;"><i class="fas fa-exclamation"></i></div>
+                                                <div class="diagnosis-content">
+                                                    <h4 style="font-size:13px;">缺少@Override注解</h4>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </main>
+                        </div>
+                    </div>
+                </div>
+                <p class="phone-label">TP5 查看作业与人工修正</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
